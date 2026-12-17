@@ -1,7 +1,7 @@
 import "server-only";
 import { connection } from "next/server";
 import { getAiProvider } from "@/lib/ai";
-import { readSupabaseEnv } from "@/lib/env";
+import { missingSupabaseEnv, readSupabaseEnv } from "@/lib/env";
 
 export type IntegrationReport = {
   supabase:
@@ -38,15 +38,7 @@ export async function getIntegrationReport(): Promise<IntegrationReport> {
   if (env.status === "missing") {
     report.supabase = {
       state: "missing",
-      missing: [
-        !process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ? "NEXT_PUBLIC_SUPABASE_URL" : "",
-        !(
-          process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
-          process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim()
-        )
-          ? "NEXT_PUBLIC_SUPABASE_ANON_KEY or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"
-          : "",
-      ].filter(Boolean),
+      missing: missingSupabaseEnv(),
     };
     return report;
   }

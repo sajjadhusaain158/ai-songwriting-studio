@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --conditions=react-server --experimental-test-module-mocks --test --test-timeout=180000 tests/credit-workflow.test.ts tests/credit-ledger.test.ts tests/history-page.test.ts tests/api-guards.test.ts tests/secret-responses.test.ts"
+    "test": "tsx --conditions=react-server --experimental-test-module-mocks --test --test-timeout=180000 tests/credit-workflow.test.ts tests/credit-ledger.test.ts tests/history-page.test.ts tests/api-guards.test.ts tests/secret-responses.test.ts tests/supabase-env.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
