@@ -6,7 +6,7 @@ function supabaseLabel(report: Awaited<ReturnType<typeof getIntegrationReport>>)
     return `Missing ${report.supabase.missing.join(" and ")}.`;
   }
   if (report.supabase.state === "invalid") {
-    return "The URL or anon key is present, but it is not valid.";
+    return "The Supabase URL or public key is present, but it is not valid.";
   }
   if (report.supabase.state === "unreachable") {
     return "The variables are set, but the Auth health check did not respond.";

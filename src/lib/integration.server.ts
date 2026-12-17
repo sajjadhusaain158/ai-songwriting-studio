@@ -40,7 +40,12 @@ export async function getIntegrationReport(): Promise<IntegrationReport> {
       state: "missing",
       missing: [
         !process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ? "NEXT_PUBLIC_SUPABASE_URL" : "",
-        !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ? "NEXT_PUBLIC_SUPABASE_ANON_KEY" : "",
+        !(
+          process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
+          process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim()
+        )
+          ? "NEXT_PUBLIC_SUPABASE_ANON_KEY or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"
+          : "",
       ].filter(Boolean),
     };
     return report;

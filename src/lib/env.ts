@@ -10,9 +10,24 @@ export type SupabaseEnv =
   | { status: "invalid" }
   | { status: "ready"; url: string; key: string };
 
+function cleanEnv(value: string | undefined) {
+  const trimmed = value?.trim() ?? "";
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
 export function readSupabaseEnv(): SupabaseEnv {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? "";
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ?? "";
+  const url = cleanEnv(process.env.NEXT_PUBLIC_SUPABASE_URL);
+  // Supabase's current Next.js snippet names the browser key PUBLISHABLE_KEY.
+  // Older projects and the Vercel integration still use ANON_KEY. Either key is the public client key.
+  const key =
+    cleanEnv(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) ||
+    cleanEnv(process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
 
   if (!url && !key) return { status: "missing" };
 
